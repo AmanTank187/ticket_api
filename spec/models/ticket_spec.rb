@@ -87,4 +87,19 @@ RSpec.describe Ticket, type: :model do
      ticket.update!(status: :resolved)
      expect(ticket.reload.status).to eql("resolved")
   end
+
+  it "A ticket has many comemnts" do
+    ticket = Ticket.create(reporter: @user, title: "New ticket", description: "New description", status: :closed, priority: :low)
+    Comment.create(ticket: ticket, user: @user, body: "text")
+    Comment.create(ticket: ticket, user: @user, body: "new text")
+    expect(ticket.comments.length).to eql(2)
+  end
+
+  it "When a ticket is deleted, so are the comments" do
+    ticket = Ticket.create(reporter: @user, title: "New ticket", description: "New description", status: :closed, priority: :low)
+    Comment.create(ticket: ticket, user: @user, body: "text")
+    Comment.create(ticket: ticket, user: @user, body: "new text")
+    ticket.destroy!
+    expect(Comment.all.count).to eql(0)
+  end
 end
