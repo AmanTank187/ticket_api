@@ -9,4 +9,12 @@ class Ticket < ApplicationRecord
 
   enum :status, { open: 0, in_progress: 1, resolved: 2, closed: 3 }, default: :open
   enum :priority, { low: 0, medium: 1, high: 2 }, default: :low
+
+  after_save :update_ticket_to_closed
+
+  def update_ticket_to_closed
+    if saved_change_to_closed_at?
+      update(status: :closed)
+    end
+  end
 end

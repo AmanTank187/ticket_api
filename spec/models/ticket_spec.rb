@@ -43,4 +43,12 @@ RSpec.describe Ticket, type: :model do
     ticket = Ticket.create(reporter: @user, title: "New ticket", description: "New description")
     expect(ticket.priority).to eql("low")
   end
+
+  it "A ticket status is set to closed once a closed at time has been added" do
+     ticket = Ticket.create!(reporter: @user, title: "New ticket", description: "New description", status: :open, priority: :low)
+     expect(ticket.status).to eql("open")
+     ticket.update!(closed_at: Time.now)
+     ticket.reload
+     expect(ticket.status).to eql("closed")
+  end
 end
