@@ -10,11 +10,28 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_15_211352) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_16_164833) do
+  create_table "tickets", force: :cascade do |t|
+    t.string "title"
+    t.string "description"
+    t.integer "status"
+    t.integer "priority"
+    t.integer "reporter_id", null: false
+    t.integer "assignee_id"
+    t.datetime "closed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["assignee_id"], name: "index_tickets_on_assignee_id"
+    t.index ["reporter_id"], name: "index_tickets_on_reporter_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email"
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
+
+  add_foreign_key "tickets", "users", column: "assignee_id"
+  add_foreign_key "tickets", "users", column: "reporter_id"
 end
