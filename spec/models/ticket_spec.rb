@@ -15,15 +15,22 @@ RSpec.describe Ticket, type: :model do
   end
 
   it "A ticket belongs to a reporter" do
-    ticket = Ticket.new(reporter: @user, title: "New ticket", description: "New description", status: :open)
+    ticket = Ticket.create(reporter: @user, title: "New ticket", description: "New description", status: :open)
     reporter = ticket.reporter
     expect(reporter).to eql(@user)
   end
 
   it "A ticket can have an assignee" do
     assignee_user = User.create(email: "assignee@test.com", name: "assignee")
-    ticket = Ticket.new(reporter: @user, title: "New ticket", description: "New description", status: :open, assignee: assignee_user)
+    ticket = Ticket.create(reporter: @user, title: "New ticket", description: "New description", status: :open, assignee: assignee_user)
     assignee = ticket.assignee
     expect(assignee).to eql(assignee_user)
+  end
+
+  it "A ticket can have an optional closed at time" do
+    Timecop.freeze do
+      ticket = Ticket.create(reporter: @user, title: "New ticket", description: "New description", status: :open, priority: :low, closed_at: Time.now)
+      expect(ticket.closed_at).to eql(Time.now)
+    end
   end
 end

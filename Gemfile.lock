@@ -318,6 +318,7 @@ GEM
     thruster (0.1.16-arm64-darwin)
     thruster (0.1.16-x86_64-darwin)
     thruster (0.1.16-x86_64-linux)
+    timecop (0.9.10)
     timeout (0.4.4)
     tsort (0.2.0)
     tzinfo (2.0.6)
@@ -359,6 +360,7 @@ DEPENDENCIES
   solid_queue
   sqlite3 (>= 2.1)
   thruster
+  timecop
   tzinfo-data
 
 BUNDLED WITH
