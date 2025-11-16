@@ -10,7 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_16_164833) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_16_193742) do
+  create_table "comments", force: :cascade do |t|
+    t.text "body"
+    t.integer "ticket_id", null: false
+    t.integer "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["ticket_id"], name: "index_comments_on_ticket_id"
+    t.index ["user_id"], name: "index_comments_on_user_id"
+  end
+
   create_table "tickets", force: :cascade do |t|
     t.string "title"
     t.string "description"
@@ -32,6 +42,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_16_164833) do
     t.datetime "updated_at", null: false
   end
 
+  add_foreign_key "comments", "tickets"
+  add_foreign_key "comments", "users"
   add_foreign_key "tickets", "users", column: "assignee_id"
   add_foreign_key "tickets", "users", column: "reporter_id"
 end
