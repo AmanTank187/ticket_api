@@ -4,8 +4,26 @@ RSpec.describe Ticket, type: :model do
   before do
     @user = User.create(email: "aman@test.com", name: "aman")
   end
-  it "ticket is valid with a reporter, title, description and status" do
-    ticket = Ticket.new(reporter: @user, title: "New ticket", description: "New description", status: :open)
+  it "ticket is valid with a reporter, title, description, status and priority" do
+    ticket = Ticket.new(reporter: @user, title: "New ticket", description: "New description", status: :open, priority: :low)
     expect(ticket).to be_valid
+  end
+
+  it "ticket is invalid with a reporter, title, description, status and priority" do
+    ticket = Ticket.new(reporter: @user, title: "New ticket", description: "New description", status: :open)
+    expect(ticket).to be_invalid
+  end
+
+  it "A ticket belongs to a reporter" do
+    ticket = Ticket.new(reporter: @user, title: "New ticket", description: "New description", status: :open)
+    reporter = ticket.reporter
+    expect(reporter).to eql(@user)
+  end
+
+  it "A ticket can have an assignee" do
+    assignee_user = User.create(email: "assignee@test.com", name: "assignee")
+    ticket = Ticket.new(reporter: @user, title: "New ticket", description: "New description", status: :open, assignee: assignee_user)
+    assignee = ticket.assignee
+    expect(assignee).to eql(assignee_user)
   end
 end
