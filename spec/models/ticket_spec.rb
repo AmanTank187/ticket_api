@@ -10,7 +10,7 @@ RSpec.describe Ticket, type: :model do
   end
 
   it "ticket is invalid with a reporter, title, description, status and priority" do
-    ticket = Ticket.new(reporter: @user, title: "New ticket", description: "New description", status: :open)
+    ticket = Ticket.new(reporter: @user, title: "New ticket")
     expect(ticket).to be_invalid
   end
 
@@ -32,5 +32,15 @@ RSpec.describe Ticket, type: :model do
       ticket = Ticket.create(reporter: @user, title: "New ticket", description: "New description", status: :open, priority: :low, closed_at: Time.now)
       expect(ticket.closed_at).to eql(Time.now)
     end
+  end
+
+  it "A ticket default status must be set to open" do
+    ticket = Ticket.create(reporter: @user, title: "New ticket", description: "New description", priority: :low)
+    expect(ticket.status).to eql("open")
+  end
+
+  it "A ticket default priority must be set to low" do
+    ticket = Ticket.create(reporter: @user, title: "New ticket", description: "New description")
+    expect(ticket.priority).to eql("low")
   end
 end
