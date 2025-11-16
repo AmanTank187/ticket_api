@@ -100,6 +100,7 @@ RSpec.describe Ticket, type: :model do
     Comment.create(ticket: ticket, user: @user, body: "text")
     Comment.create(ticket: ticket, user: @user, body: "new text")
     ticket.destroy!
-    expect(Comment.all.count).to eql(0)
+    expect(Comment
+    .all.count).to eql(0)
   end
 end
