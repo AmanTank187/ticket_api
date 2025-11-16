@@ -39,9 +39,9 @@ RSpec.describe Ticket, type: :model do
     expect(ticket.status).to eql("open")
   end
 
-  it "A ticket default priority must be set to low" do
+  it "A ticket default priority must be set to medium" do
     ticket = Ticket.create(reporter: @user, title: "New ticket", description: "New description")
-    expect(ticket.priority).to eql("low")
+    expect(ticket.priority).to eql("medium")
   end
 
   it "A ticket status is set to closed once a closed at time has been added" do
@@ -50,5 +50,41 @@ RSpec.describe Ticket, type: :model do
      ticket.update!(closed_at: Time.now)
      ticket.reload
      expect(ticket.status).to eql("closed")
+  end
+
+  it "A user cannot transition from an in_progress status to open status" do
+     ticket = Ticket.create!(reporter: @user, title: "New ticket", description: "New description", status: :in_progress, priority: :low)
+     expect { ticket.update!(status: :open) }.to raise_error(ActiveModel::ValidationError).with_message(/Invalid status transition from in_progress to open/)
+     expect(ticket.reload.status).to eql("in_progress")
+  end
+
+  it "A user can only transition from an in_progress status to resolved" do
+     ticket = Ticket.create!(reporter: @user, title: "New ticket", description: "New description", status: :in_progress, priority: :low)
+     ticket.update!(status: :resolved)
+     expect(ticket.reload.status).to eql("resolved")
+  end
+
+  it "A user cannot transition from an resolved status to open status" do
+     ticket = Ticket.create!(reporter: @user, title: "New ticket", description: "New description", status: :resolved, priority: :low)
+     expect { ticket.update!(status: :open) }.to raise_error(ActiveModel::ValidationError).with_message(/Invalid status transition from resolved to open/)
+     expect(ticket.reload.status).to eql("resolved")
+  end
+
+  it "A user can transition from an resolved status to closed status" do
+     ticket = Ticket.create!(reporter: @user, title: "New ticket", description: "New description", status: :resolved, priority: :low)
+     ticket.update!(status: :closed)
+     expect(ticket.reload.status).to eql("closed")
+  end
+
+  it "A user cannot transition from an closed status to open status" do
+     ticket = Ticket.create!(reporter: @user, title: "New ticket", description: "New description", status: :closed, priority: :low)
+     expect { ticket.update!(status: :open) }.to raise_error(ActiveModel::ValidationError).with_message(/Invalid status transition from closed to open/)
+     expect(ticket.reload.status).to eql("closed")
+  end
+
+  it "A user can transition from an closed status to resolved status" do
+     ticket = Ticket.create!(reporter: @user, title: "New ticket", description: "New description", status: :closed, priority: :low)
+     ticket.update!(status: :resolved)
+     expect(ticket.reload.status).to eql("resolved")
   end
 end

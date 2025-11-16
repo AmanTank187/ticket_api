@@ -74,8 +74,6 @@ closed_at:
 
 Set automatically when status changes to closed
 
-Cleared (set to nil) if the status changes from closed back to something else
-
 Status transitions:
 
 Allowed transitions:
