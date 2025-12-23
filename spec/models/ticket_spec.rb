@@ -54,7 +54,7 @@ RSpec.describe Ticket, type: :model do
 
   it "A user cannot transition from an in_progress status to open status" do
      ticket = Ticket.create!(reporter: @user, title: "New ticket", description: "New description", status: :in_progress, priority: :low)
-     expect { ticket.update!(status: :open) }.to raise_error(ActiveModel::ValidationError).with_message(/Invalid status transition from in_progress to open/)
+     expect { ticket.update!(status: :open) }.to raise_error(InvalidStatusTransition).with_message(/Invalid status transition from in_progress to open/)
      expect(ticket.reload.status).to eql("in_progress")
   end
 
@@ -66,7 +66,7 @@ RSpec.describe Ticket, type: :model do
 
   it "A user cannot transition from an resolved status to open status" do
      ticket = Ticket.create!(reporter: @user, title: "New ticket", description: "New description", status: :resolved, priority: :low)
-     expect { ticket.update!(status: :open) }.to raise_error(ActiveModel::ValidationError).with_message(/Invalid status transition from resolved to open/)
+     expect { ticket.update!(status: :open) }.to raise_error(InvalidStatusTransition).with_message(/Invalid status transition from resolved to open/)
      expect(ticket.reload.status).to eql("resolved")
   end
 
@@ -78,7 +78,7 @@ RSpec.describe Ticket, type: :model do
 
   it "A user cannot transition from an closed status to open status" do
      ticket = Ticket.create!(reporter: @user, title: "New ticket", description: "New description", status: :closed, priority: :low)
-     expect { ticket.update!(status: :open) }.to raise_error(ActiveModel::ValidationError).with_message(/Invalid status transition from closed to open/)
+     expect { ticket.update!(status: :open) }.to raise_error(InvalidStatusTransition).with_message(/Invalid status transition from closed to open/)
      expect(ticket.reload.status).to eql("closed")
   end
 
